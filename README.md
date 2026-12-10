@@ -13,13 +13,13 @@ akta.pro MCP gives AI agents structured access to public and private company dat
 
 ## Overview
 
-akta.pro MCP connects Claude, ChatGPT, Cursor, VS Code, Claude Code, and other MCP clients to enterprise-grade private company data and real-time news signals. Data on 20M+ entity-resolved companies with 74 data points each, and news monitoring for any company, industry or topic across 77 event types — pay-as-you-go.
+akta.pro MCP connects Claude, ChatGPT, Cursor, VS Code, Claude Code, and other MCP clients to private company data and real-time news signals. Data on 20M+ entity-resolved companies with 74 data points each, and news monitoring for any company, industry or topic across 77 event types — pay-as-you-go.
 
 Point Claude, ChatGPT, Cursor, VS Code, or Claude Code at `https://mcp.akta.pro/mcp` and your agent can:
 
-- **Resolve** any company by name, website, or UUID with entity resolution across 20M+ global entities.
+- **Resolve** any company by name, website, or UUID.
 - **Entity resolution**: company data and news link to one stable company ID, so the outputs join cleanly.
-- **Enrich** private companies across 74 structured data points — firmographics, business model, product offering, management, financials, technology stack, industry codes, and funding & M&A data.
+- **Enrich** private companies with structured data — firmographics, business model, product offering, management, financials, technology stack, industry codes, and funding & M&A data.
 - **Monitor** company, industry, or open-ended topic news in real time with AI summaries, sentiment scores, classification across 77 event types, and source metadata. News is enriched with entity resolution, de-duplication, and named-entity extraction.
 - **Surface alternative signals**: headcount trends, website traffic, employee reviews, product reviews, live job posts, and company social posts.
 
@@ -100,7 +100,7 @@ All tools are synchronous (data returned immediately, no polling). `company_data
 
 ### Claude Code
 ```bash
-claude mcp add --transport http akta-pro https://mcp.akta.pro/mcp
+claude mcp add --transport http akta-pro https://mcp.akta.pro/mcp \
 --header "x-api-key: <YOUR_API_KEY>"
 ```
 
@@ -166,8 +166,8 @@ claude mcp add --transport http akta-pro https://mcp.akta.pro/mcp
 
 ## Pricing
 
-- **Pay-as-you-go** — 50 free credits every month, no minimum, additional credits purchased upfront, per-tool billing.
-- **Starter, Build, and Growth** — monthly plans that unlock additional capabilities like alternative-signal tools (`headcount_trends`, `website_traffic`, `employee_reviews`, `product_reviews`, `job_posts`, `social_posts`) and the `funding_detail` and `mna_and_investment` sections (recent rounds and deals).
+- **Pay-as-you-go** — 50 free credits every month, no minimum, additional credits purchased upfront, per-tool billing. Includes limited usage of alternative-signal tools.
+- **Starter, Build, and Growth** — monthly plans with higher limits for alternative-signal tools (`headcount_trends`, `website_traffic`, `employee_reviews`, `product_reviews`, `job_posts`, `social_posts`), plus additional capabilities like the `funding_detail` and `mna_and_investment` sections (recent rounds and deals).
 - **Enterprise** — adds full funding and transaction history, enterprise SLAs, bulk export, and dedicated support.
 
 Full pricing: [https://akta.pro/pricing](https://akta.pro/pricing) · MCP credits: [https://docs.akta.pro/docs/developer-tools/mcp/credits](https://docs.akta.pro/docs/developer-tools/mcp/credits)
