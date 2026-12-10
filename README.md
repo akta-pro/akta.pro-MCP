@@ -13,14 +13,15 @@ akta.pro MCP gives AI agents structured access to public and private company dat
 
 ## Overview
 
-akta.pro MCP connects Claude, ChatGPT, Cursor, VS Code, Claude Code, and other MCP clients to enterprise-grade private company data and real-time news signals. 20M+ entity-resolved companies, 70+ data points each, 30K+ sub-sectors monitored — pay-as-you-go.
+akta.pro MCP connects Claude, ChatGPT, Cursor, VS Code, Claude Code, and other MCP clients to enterprise-grade private company data and real-time news signals. Data on 20M+ entity-resolved companies with 74 data points each, and news monitoring for any company, industry or topic across 77 event types — pay-as-you-go.
 
 Point Claude, ChatGPT, Cursor, VS Code, or Claude Code at `https://mcp.akta.pro/mcp` and your agent can:
 
 - **Resolve** any company by name, website, or UUID with entity resolution across 20M+ global entities.
-- **Enrich** private companies across 70+ structured data points — firmographics, business model, product offering, management, financials, technology stack, industry codes, and (Enterprise) funding & M&A history.
-- **Monitor** company, industry, or open-ended topic news in real time with AI summaries, sentiment scores, event-type classification, and source metadata. News is enriched with entity resolution, de-duplication, and named-entity extraction.
-- **Surface alternative signals** (Subscription/Enterprise): headcount trends, website traffic, employee reviews, product reviews, live job posts, and company social posts.
+- **Entity resolution**: company data and news link to one stable company ID, so the outputs join cleanly.
+- **Enrich** private companies across 74 structured data points — firmographics, business model, product offering, management, financials, technology stack, industry codes, and funding & M&A data.
+- **Monitor** company, industry, or open-ended topic news in real time with AI summaries, sentiment scores, classification across 77 event types, and source metadata. News is enriched with entity resolution, de-duplication, and named-entity extraction.
+- **Surface alternative signals**: headcount trends, website traffic, employee reviews, product reviews, live job posts, and company social posts.
 
 All tools are synchronous — data is returned immediately, no polling. Responses use deterministic schemas, compact payloads, and ship with source attribution so every claim is verifiable. `company_data` is billed per section, so agents only pay for what they ask for. Free resolve-first tools (`company_search`, `industry_search`, `account_status`, `news_types`, `list_filters`, `get_filter_values`) cost 0 credits.
 
@@ -28,9 +29,8 @@ SOC 2 Type II certified, ISO 27001 compliant, end-to-end encrypted, and no custo
 
 ## Data coverage
 
-- 20M+ globally entity-resolved private companies
-- 70+ structured data points per company
-- 30K+ sub-sectors monitored
+- 20M+ globally entity-resolved private companies with 74 structured data points each, and news monitoring for any company, industry or topic across 77 event types
+- 40+ filters to search and build company lists
 - News enriched with entity resolution, de-duplication, AI summaries, sentiment, event classification, and source metadata
 - Industry classifications supported: NAICS, SIC, IPTC, IAB
 - Location fields normalized to country codes
@@ -39,13 +39,13 @@ SOC 2 Type II certified, ISO 27001 compliant, end-to-end encrypted, and no custo
 
 All tools are synchronous (data returned immediately, no polling). `company_data` returns Markdown; every other tool returns JSON.
 
-### Free resolve-first tools (0 credits)
+### Free resolve-first tools
 
 | Tool | Description |
 | --- | --- |
 | `company_search` | Resolve a company name or website to akta identifiers |
 | `industry_search` | Resolve free-text industry or topic language to ranked industry codes |
-| `account_status` | Return plan tier and remaining credit balance |
+| `account_status` | Return account information and remaining credit balance |
 | `news_types` | Return the event-type taxonomy used to filter news_signals |
 | `list_filters` | List available fields for `generate_company_list`, grouped by category |
 | `get_filter_values` | Return allowed values for one or more list-generation filters, used to build a valid filters payload |
@@ -54,7 +54,7 @@ All tools are synchronous (data returned immediately, no polling). `company_data
 
 | Tool | Description |
 | --- | --- |
-| `company_data` | Rich structured company profile as Markdown. Sections selected explicitly and billed per section. |
+| `company_data` | Rich structured company profile as Markdown. Sections selected explicitly and billed per section. `funding_detail` and `mna_and_investment` require a Starter, Build, Growth, or Enterprise plan. |
 | `company_data_concise` | Condensed company overview in JSON. Flat rate, no section selection. |
 
 ### News
@@ -68,9 +68,9 @@ All tools are synchronous (data returned immediately, no polling). `company_data
 
 | Tool | Description |
 | --- | --- |
-| `generate_company_list` | Build a targeted company list from structured filters or a natural-language query, with optional per-company enrichment where supported. |
+| `generate_company_list` | Build a targeted company list from 40+ structured filters or a natural-language query, with optional per-company enrichment where supported. |
 
-### Alternative signals (Subscription or Enterprise)
+### Alternative signals
 
 | Tool | Description |
 | --- | --- |
@@ -99,9 +99,10 @@ All tools are synchronous (data returned immediately, no polling). `company_data
 4. Create and complete OAuth.
 
 ### Claude Code
+```bash
 claude mcp add --transport http akta-pro https://mcp.akta.pro/mcp
 --header "x-api-key: <YOUR_API_KEY>"
-
+```
 
 ### Cursor — `~/.cursor/mcp.json`
 
@@ -165,9 +166,9 @@ claude mcp add --transport http akta-pro https://mcp.akta.pro/mcp
 
 ## Pricing
 
-- **Pay-as-you-go** — no minimum, credits purchased upfront, per-tool billing.
-- **Subscription** — unlocks alternative-signal tools (`headcount_trends`, `website_traffic`, `employee_reviews`, `product_reviews`, `job_posts`, `social_posts`).
-- **Enterprise** — unlocks `funding_detail` and `mna_and_investment` sections plus enterprise SLAs, bulk export, and dedicated support.
+- **Pay-as-you-go** — 50 free credits every month, no minimum, additional credits purchased upfront, per-tool billing.
+- **Starter, Build, and Growth** — monthly plans that unlock additional capabilities like alternative-signal tools (`headcount_trends`, `website_traffic`, `employee_reviews`, `product_reviews`, `job_posts`, `social_posts`) and the `funding_detail` and `mna_and_investment` sections (recent rounds and deals).
+- **Enterprise** — adds full funding and transaction history, enterprise SLAs, bulk export, and dedicated support.
 
 Full pricing: [https://akta.pro/pricing](https://akta.pro/pricing) · MCP credits: [https://docs.akta.pro/docs/developer-tools/mcp/credits](https://docs.akta.pro/docs/developer-tools/mcp/credits)
 
